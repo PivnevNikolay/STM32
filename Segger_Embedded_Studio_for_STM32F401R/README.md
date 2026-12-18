@@ -56,17 +56,15 @@
 [Официальная страница документации STM32F401](https://www.st.com/en/microcontrollers-microprocessors/stm32f401/documentation.html).
 
 ## 4. Макросы для работы с регистрами
-
-| Макрос | Назначение |
-|:-------|:-----------|
-| `SET_BIT(REG, BIT)` | Установка битов |
-| `CLEAR_BIT(REG, BIT)` | Сброс битов |
-| `READ_BIT(REG, BIT)` | Чтение отдельных битов по маске |
-| `CLEAR_REG(REG)` | Обнуление регистра |
-| `WRITE_REG(REG, VAL)` | Запись значения в регистр |
-| `READ_REG(REG)` | Чтение регистра |
-| `MODIFY_REG(REG, CLR, SET)` | Изменение отдельных битовых полей: сброс битов по маске CLR и установка битов по маске SET |
-
+```c
+#define SET_BIT(REG, BIT)          ((REG) |= (BIT))
+#define CLEAR_BIT(REG, BIT)        ((REG) &= ~(BIT))
+#define READ_BIT(REG, BIT)         ((REG) & (BIT))
+#define CLEAR_REG(REG)             ((REG) = (0x0))
+#define WRITE_REG(REG, VAL)        ((REG) = (VAL))
+#define READ_REG(REG)              (REG)
+#define MODIFY_REG(REG, CLR, SET)  WRITE_REG((REG), ((READ_REG(REG) & ~(CLR)) | (SET)))
+```
 При работе с CMSIS будем использовать следующие основные заголовочные файлы:
 
 - `stm32f4xx.h`
